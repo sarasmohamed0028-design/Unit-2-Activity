@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 & 3 Activity</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --p:#4B3FCC;--b:#2D7EF5;--t:#10C4A0;--y:#F5C500;--o:#F07B3F;
+  --r:#E84545;--g:#22B573;--bg:#F0F3FF;--w:#fff;--dk:#1A2240;--gr:#6B7A99;
+}
+
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--dk);padding:16px 12px 48px;min-height:100vh;}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--p),var(--b));border-radius:18px;padding:20px 18px 16px;text-align:center;color:#fff;margin-bottom:18px;box-shadow:0 6px 22px rgba(75,63,204,.3);}
+.hdr .badge{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;opacity:.7;margin-bottom:3px;}
+.hdr h1{font-size:22px;font-weight:900;line-height:1.2;}
+.hdr p{font-size:12px;opacity:.8;margin-top:4px;}
+
+/* PROGRESS */
+.pbar-wrap{background:#dde3f5;border-radius:40px;height:8px;margin-bottom:18px;overflow:hidden;}
+.pbar{height:100%;width:0%;background:linear-gradient(90deg,var(--t),var(--y));border-radius:40px;transition:width .4s;}
+
+/* DOTS */
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:16px;}
+.dot{width:9px;height:9px;border-radius:50%;background:#c5cfe8;transition:background .3s,transform .3s;}
+.dot.on{background:var(--p);transform:scale(1.4);}
+.dot.done{background:var(--t);}
+
+/* SECTIONS */
+.sec{display:none;}.sec.on{display:block;}
+
+/* CARD */
+.card{background:var(--w);border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.07);}
+.card h2{font-size:15px;font-weight:800;color:var(--p);margin-bottom:10px;}
+.card p{font-size:13px;line-height:1.7;color:#444;}
+
+/* NAV */
+.nav{display:flex;gap:9px;margin-top:8px;}
+.nbtn{flex:1;background:var(--w);border:2px solid var(--p);border-radius:30px;padding:11px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--p);cursor:pointer;transition:background .18s,color .18s;}
+.nbtn:hover,.nbtn.pri{background:var(--p);color:#fff;}
+.nbtn.pri:hover{background:#3b31aa;}
+.nbtn:disabled{opacity:.35;cursor:default;background:var(--w);color:var(--p);}
+
+/* FEEDBACK */
+.fb{font-size:12.5px;font-weight:700;padding:9px 12px;border-radius:10px;margin-top:10px;display:none;}
+.fb.on{display:block;}.fb.ok{background:#e4fff3;color:#1a7a4a;}.fb.no{background:#fff0f0;color:#922;}
+
+/* ── SECTION STYLES ── */
+
+/* UNIT BANNER */
+.unit-banner{border-radius:12px;padding:14px 16px;color:#fff;font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.unit-banner.u2{background:linear-gradient(135deg,#4B3FCC,#2D7EF5);}
+.unit-banner.u3{background:linear-gradient(135deg,#1E3A6E,#0DB8A0);}
+.unit-banner .big{font-size:26px;}
+
+/* ─── ACTIVITY 1: DRAG KEYBOARD ROWS ─── */
+.bank{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#f0f3ff;border-radius:10px;min-height:46px;}
+.chip{background:var(--p);color:#fff;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;user-select:none;transition:transform .15s,box-shadow .15s;}
+.chip:hover{transform:scale(1.06);box-shadow:0 3px 10px rgba(75,63,204,.35);}
+.chip.placed{opacity:.35;pointer-events:none;}
+
+.drop-rows{display:flex;flex-direction:column;gap:8px;margin:10px 0;}
+.drop-row{display:flex;align-items:center;gap:8px;}
+.row-label{font-size:12px;font-weight:700;min-width:80px;color:var(--dk);}
+.dropzone{flex:1;border:2px dashed #c5cfe8;border-radius:10px;min-height:38px;padding:5px 8px;display:flex;align-items:center;background:#f8f9ff;transition:border-color .2s,background .2s;font-size:12px;color:var(--gr);}
+.dropzone.over{border-color:var(--b);background:#e8f2ff;}
+.dropzone.ok{border-color:var(--g);background:#e4fff3;}
+.dropzone.err{border-color:var(--r);background:#fff0f0;}
+.dropzone .chip{margin:0;cursor:default;font-size:11px;}
+
+/* ─── ACTIVITY 2: FILL IN THE BLANKS ─── */
+.blanks-para{font-size:14px;line-height:2.4;color:#333;background:#f8f9ff;border-radius:12px;padding:14px;}
+.blank{display:inline-block;border-bottom:2.5px solid var(--p);min-width:80px;text-align:center;font-weight:800;color:var(--p);padding:0 4px;background:transparent;cursor:pointer;border-radius:0;transition:background .2s;}
+.blank:hover{background:#e8eeff;}
+.blank.filled{color:var(--g);border-color:var(--g);}
+.blank.wrong-fill{color:var(--r);border-color:var(--r);}
+.word-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.wchip{background:var(--b);color:#fff;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .2s;}
+.wchip:hover{transform:scale(1.05);}
+.wchip.used{opacity:.3;pointer-events:none;}
+
+/* ─── ACTIVITY 3: QUIZ ─── */
+.qlabel{font-size:14px;font-weight:700;margin-bottom:12px;line-height:1.5;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{background:var(--w);border:2px solid #dde3f5;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;color:var(--dk);transition:border-color .18s,background .18s,transform .1s;}
+.opt:hover{border-color:var(--b);background:#f0f6ff;transform:translateX(3px);}
+.opt.ok{border-color:var(--g);background:#e4fff3;color:#1a7a4a;}
+.opt.no{border-color:var(--r);background:#fff0f0;color:#922;}
+.opt:disabled{cursor:default;transform:none;}
+.qcount{font-size:11px;color:var(--gr);font-weight:700;margin-bottom:6px;}
+
+/* ─── ACTIVITY 4: MATCH WORD PARTS ─── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.mitem{background:var(--w);border:2px solid #dde3f5;border-radius:10px;padding:10px;font-size:12px;font-weight:700;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;min-height:52px;display:flex;align-items:center;justify-content:center;}
+.mitem:hover{border-color:var(--b);background:#f0f6ff;}
+.mitem.picked{border-color:var(--p);background:#ece8ff;color:var(--p);}
+.mitem.matched{border-color:var(--g);background:#e4fff3;color:#1a7a4a;pointer-events:none;}
+.mitem.bad{border-color:var(--r);background:#fff0f0;}
+.match-cols{display:flex;gap:8px;margin-top:10px;}
+.match-col{flex:1;display:flex;flex-direction:column;gap:8px;}
+.match-col-label{font-size:10px;font-weight:800;color:var(--gr);text-transform:uppercase;letter-spacing:1px;text-align:center;margin-bottom:2px;}
+
+/* ─── ACTIVITY 5: FORMAT IDENTIFIER ─── */
+.fmt-samples{display:flex;flex-direction:column;gap:10px;margin:10px 0;}
+.fmt-sample{background:#f8f9ff;border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.fmt-text{font-size:16px;flex:1;}
+.fmt-select{border:2px solid #c5cfe8;border-radius:8px;padding:5px 8px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--dk);background:var(--w);cursor:pointer;}
+.fmt-check{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.fmt-check.ok{background:#e4fff3;}
+.fmt-check.no{background:#fff0f0;}
+
+/* SCORE */
+.score-card{background:linear-gradient(135deg,var(--p),var(--b),var(--t));color:#fff;border-radius:18px;padding:28px 20px;text-align:center;margin-bottom:12px;}
+.score-big{font-size:54px;font-weight:900;line-height:1;}
+.score-sub{font-size:13px;opacity:.85;margin-top:4px;}
+.score-stars{font-size:32px;margin-top:10px;}
+.score-msg{font-size:16px;font-weight:700;margin-top:8px;}
+.restart{background:var(--w);color:var(--p);border:none;border-radius:30px;padding:13px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;box-shadow:0 3px 12px rgba(0,0,0,.12);transition:transform .15s;}
+.restart:hover{transform:scale(1.03);}
+
+kbd{background:#e8edf8;border:1px solid #c5cfe8;border-radius:4px;padding:1px 5px;font-size:11px;font-weight:700;font-family:'Nunito',sans-serif;color:var(--dk);box-shadow:0 1px 0 #c5cfe8;}
+.tip{background:#fff8e0;border-left:4px solid var(--y);border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.6;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="badge">Units 2 & 3 · Combined Activity</div>
+  <h1>⌨️ Keyboard & Word Skills</h1>
+  <p>Drag, match, fill in the blanks & quiz — all in one!</p>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="pbar-wrap"><div class="pbar" id="pbar"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SEC 0 — DRAG: Keyboard Row Descriptions
+═════════════════════════════════════════════ -->
+<div class="sec on" id="s0">
+  <div class="unit-banner u2"><span class="big">⌨️</span><div><div style="font-size:10px;opacity:.8;">UNIT 2 · Activity 1</div>Drag & Drop — Keyboard Rows</div></div>
+  <div class="card">
+    <h2>🎯 Match the Row to its Description</h2>
+    <p>Tap a description chip below, then tap the correct row box to place it!</p>
+    <div class="bank" id="bank0"></div>
+    <div class="drop-rows" id="dropRows"></div>
+    <div class="fb" id="fb0"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn pri" id="check0" onclick="checkDrag()">Check ✓</button>
+    <button class="nbtn pri" id="next0" onclick="go(1)" style="display:none;">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 1 — FILL IN THE BLANKS: Keyboard Zones
+═════════════════════════════════════════════ -->
+<div class="sec" id="s1">
+  <div class="unit-banner u2"><span class="big">🗺️</span><div><div style="font-size:10px;opacity:.8;">UNIT 2 · Activity 2</div>Fill in the Blanks — Keyboard Zones</div></div>
+  <div class="card">
+    <h2>✏️ Complete the Sentences</h2>
+    <p>Tap a word from the box, then tap a blank to fill it!</p>
+    <div class="blanks-para" id="blanksArea"></div>
+    <div class="word-choices" id="wordBank"></div>
+    <div class="fb" id="fb1"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(0)">← Back</button>
+    <button class="nbtn pri" onclick="checkBlanks()">Check ✓</button>
+    <button class="nbtn pri" id="next1" onclick="go(2)" style="display:none;">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 2 — QUIZ: Keyboard Questions
+═════════════════════════════════════════════ -->
+<div class="sec" id="s2">
+  <div class="unit-banner u2"><span class="big">❓</span><div><div style="font-size:10px;opacity:.8;">UNIT 2 · Activity 3</div>Quiz — Keyboard Knowledge</div></div>
+  <div class="card">
+    <div class="qcount" id="qc2"></div>
+    <div class="qlabel" id="qt2"></div>
+    <div class="opts" id="qo2"></div>
+    <div class="fb" id="fb2"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(1)">← Back</button>
+    <button class="nbtn pri" id="nq2" onclick="advQ(2)" style="display:none;">Next Question →</button>
+    <button class="nbtn pri" id="fin2" onclick="go(3)" style="display:none;">Next Activity →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 3 — MATCH: Word Window Parts
+═════════════════════════════════════════════ -->
+<div class="sec" id="s3">
+  <div class="unit-banner u3"><span class="big">🖥️</span><div><div style="font-size:10px;opacity:.8;">UNIT 3 · Activity 4</div>Match — Word Window Parts</div></div>
+  <div class="card">
+    <h2>🎯 Match Each Part to What It Does</h2>
+    <p>Tap a name on the left, then tap its description on the right!</p>
+    <div class="match-cols">
+      <div class="match-col">
+        <div class="match-col-label">Part Name</div>
+        <div id="matchNames"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-col-label">What It Does</div>
+        <div id="matchDescs"></div>
+      </div>
+    </div>
+    <div class="fb" id="fb3"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(2)">← Back</button>
+    <button class="nbtn pri" id="next3" onclick="go(4)" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 4 — FORMAT IDENTIFIER
+═════════════════════════════════════════════ -->
+<div class="sec" id="s4">
+  <div class="unit-banner u3"><span class="big">✨</span><div><div style="font-size:10px;opacity:.8;">UNIT 3 · Activity 5</div>Identify the Formatting</div></div>
+  <div class="card">
+    <h2>🔍 What Formatting Is This?</h2>
+    <p>Look at each word and choose the correct formatting from the list!</p>
+    <div class="fmt-samples" id="fmtSamples"></div>
+    <div class="fb" id="fb4"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(3)">← Back</button>
+    <button class="nbtn pri" onclick="checkFmt()">Check ✓</button>
+    <button class="nbtn pri" id="next4" onclick="go(5)" style="display:none;">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 5 — FILL BLANKS: Shortcuts & Printing
+═════════════════════════════════════════════ -->
+<div class="sec" id="s5">
+  <div class="unit-banner u3"><span class="big">⌨️</span><div><div style="font-size:10px;opacity:.8;">UNIT 3 · Activity 6</div>Fill in the Blanks — Shortcuts & Printing</div></div>
+  <div class="card">
+    <h2>✏️ Complete the Sentences</h2>
+    <p>Tap a word from the box, then tap a blank to fill it!</p>
+    <div class="blanks-para" id="blanksArea2"></div>
+    <div class="word-choices" id="wordBank2"></div>
+    <div class="fb" id="fb5"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(4)">← Back</button>
+    <button class="nbtn pri" onclick="checkBlanks2()">Check ✓</button>
+    <button class="nbtn pri" id="next5" onclick="go(6)" style="display:none;">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 6 — QUIZ: Word Questions
+═════════════════════════════════════════════ -->
+<div class="sec" id="s6">
+  <div class="unit-banner u3"><span class="big">❓</span><div><div style="font-size:10px;opacity:.8;">UNIT 3 · Activity 7</div>Quiz — Microsoft Word</div></div>
+  <div class="card">
+    <div class="qcount" id="qc6"></div>
+    <div class="qlabel" id="qt6"></div>
+    <div class="opts" id="qo6"></div>
+    <div class="fb" id="fb6"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn" onclick="go(5)">← Back</button>
+    <button class="nbtn pri" id="nq6" onclick="advQ(6)" style="display:none;">Next Question →</button>
+    <button class="nbtn pri" id="fin6" onclick="go(7)" style="display:none;">See My Score 🎉</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SEC 7 — SCORE
+═════════════════════════════════════════════ -->
+<div class="sec" id="s7">
+  <div class="score-card">
+    <div class="score-big" id="finalScore">0</div>
+    <div class="score-sub">out of <span id="totalScore">0</span> points</div>
+    <div class="score-stars" id="scoreStars"></div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+  <div class="card">
+    <h2>🌟 You Practised</h2>
+    <ul style="padding-left:16px;line-height:2.1;font-size:13px;">
+      <li>Keyboard <strong>rows</strong> and their colours</li>
+      <li>Keyboard <strong>zones</strong> and what they do</li>
+      <li>Parts of the <strong>Microsoft Word</strong> window</li>
+      <li><strong>Bold, Italic, Underline</strong> and font colour</li>
+      <li>Keyboard <strong>shortcuts</strong> and how to <strong>print</strong></li>
+    </ul>
+  </div>
+  <button class="restart" onclick="restart()">🔄 Try Again</button>
+</div>
+
+<script>
+// ══ GLOBALS ══════════════════════════════════════════════
+const TOTAL_SECS = 8;
+let cur = 0, totalPoints = 0, maxPoints = 0;
+
+// ── dots & progress ──────────────────────────────────────
+function buildDots(){
+  const el=document.getElementById('dots');
+  for(let i=0;i<TOTAL_SECS;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' on':'');
+    d.id='d'+i; el.appendChild(d);
+  }
+}
+function go(n){
+  document.querySelector('.sec.on').classList.remove('on');
+  document.getElementById('s'+n).classList.add('on');
+  document.getElementById('d'+cur).classList.replace('on','done');
+  cur=n;
+  const d=document.getElementById('d'+n);
+  d.classList.remove('done'); d.classList.add('on');
+  document.getElementById('pbar').style.width=(n/(TOTAL_SECS-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===2) renderQ(2,0);
+  if(n===6) renderQ(6,0);
+  if(n===7) showScore();
+}
+
+// ══ ACTIVITY 1: DRAG (tap-to-place) ══════════════════════
+const rowData=[
+  {label:'Home Row ⭐', ans:'Your fingers rest here. Has A S D F J K L'},
+  {label:'Number Row',  ans:'Has digits 0–9 and symbols like ! @ #'},
+  {label:'Top Row',     ans:'Starts with Q W E R T Y'},
+  {label:'Bottom Row',  ans:'Has Z X C V B N M and Shift'},
+];
+let dragSel=null, dragState={};
+
+function buildDrag(){
+  const descs=rowData.map(r=>r.ans).sort(()=>Math.random()-.5);
+  const bank=document.getElementById('bank0');
+  bank.innerHTML='';
+  descs.forEach((d,i)=>{
+    const c=document.createElement('div');
+    c.className='chip'; c.textContent=d; c.dataset.val=d; c.id='chip'+i;
+    c.onclick=()=>selectChip(c);
+    bank.appendChild(c);
+  });
+  const rows=document.getElementById('dropRows');
+  rows.innerHTML='';
+  rowData.forEach(r=>{
+    dragState[r.label]='';
+    const row=document.createElement('div'); row.className='drop-row';
+    const lbl=document.createElement('div'); lbl.className='row-label'; lbl.textContent=r.label;
+    const dz=document.createElement('div'); dz.className='dropzone'; dz.textContent='Tap a chip, then tap here';
+    dz.dataset.row=r.label;
+    dz.onclick=()=>placeChip(dz,r.label);
+    row.appendChild(lbl); row.appendChild(dz); rows.appendChild(row);
+  });
+}
+
+function selectChip(c){
+  document.querySelectorAll('.chip').forEach(x=>x.style.outline='');
+  if(dragSel===c){dragSel=null;return;}
+  dragSel=c;
+  c.style.outline='3px solid #fff';
+}
+
+function placeChip(dz,rowLabel){
+  if(!dragSel) return;
+  // return previous chip in this zone to bank
+  const prev=dragState[rowLabel];
+  if(prev){
+    document.querySelectorAll('.chip').forEach(c=>{
+      if(c.dataset.val===prev){c.classList.remove('placed');}
+    });
+  }
+  dragState[rowLabel]=dragSel.dataset.val;
+  dz.textContent=dragSel.dataset.val;
+  dz.className='dropzone';
+  dragSel.classList.add('placed');
+  dragSel.style.outline='';
+  dragSel=null;
+}
+
+function checkDrag(){
+  let correct=0;
+  const zones=document.querySelectorAll('.dropzone');
+  zones.forEach(dz=>{
+    const row=dz.dataset.row;
+    const expected=rowData.find(r=>r.label===row).ans;
+    if(dragState[row]===expected){dz.classList.add('ok');correct++;}
+    else{dz.classList.add('err');}
+  });
+  const fb=document.getElementById('fb0');
+  maxPoints+=4; totalPoints+=correct;
+  if(correct===4){
+    fb.textContent='🎉 Perfect! All 4 rows matched correctly!';
+    fb.className='fb on ok';
+    document.getElementById('check0').style.display='none';
+    document.getElementById('next0').style.display='block';
+  } else {
+    fb.textContent=`✅ ${correct}/4 correct. The wrong ones are highlighted in red — check the row colours!`;
+    fb.className='fb on no';
+  }
+}
+
+// ══ ACTIVITY 2: FILL BLANKS — Zones ══════════════════════
+const blanks1=[
+  {id:'b1',ans:'Letter'},
+  {id:'b2',ans:'thumb'},
+  {id:'b3',ans:'Shift'},
+  {id:'b4',ans:'Home'},
+  {id:'b5',ans:'Backspace'},
+];
+const words1=['Letter','thumb','Shift','Home','Backspace','Enter','Number','Space'];
+let selWord1=null, filled1={};
+
+function buildBlanks(){
+  const area=document.getElementById('blanksArea');
+  area.innerHTML=
+    `The <span class="blank" id="b1" onclick="fillBlank('b1')">_____</span> Zone has all 26 letters A–Z. `+
+    `Press the Space Bar with your <span class="blank" id="b2" onclick="fillBlank('b2')">_____</span>. `+
+    `Hold <span class="blank" id="b3" onclick="fillBlank('b3')">_____</span> to type capital letters. `+
+    `Your fingers rest on the <span class="blank" id="b4" onclick="fillBlank('b4')">_____</span> Row. `+
+    `Press <span class="blank" id="b5" onclick="fillBlank('b5')">_____</span> to delete the last letter.`;
+
+  const wb=document.getElementById('wordBank');
+  wb.innerHTML='';
+  words1.sort(()=>Math.random()-.5).forEach(w=>{
+    const c=document.createElement('div'); c.className='wchip'; c.textContent=w; c.dataset.w=w; c.id='wc1_'+w;
+    c.onclick=()=>selectWord1(c);
+    wb.appendChild(c);
+  });
+}
+
+function selectWord1(c){
+  document.querySelectorAll('#wordBank .wchip').forEach(x=>x.style.outline='');
+  if(selWord1===c){selWord1=null;return;}
+  selWord1=c; c.style.outline='3px solid var(--p)';
+}
+
+function fillBlank(id){
+  if(!selWord1) return;
+  // un-use previous
+  const prev=filled1[id];
+  if(prev) document.getElementById('wc1_'+prev)?.classList.remove('used');
+  filled1[id]=selWord1.dataset.w;
+  const el=document.getElementById(id);
+  el.textContent=selWord1.dataset.w; el.className='blank';
+  selWord1.classList.add('used'); selWord1.style.outline=''; selWord1=null;
+}
+
+function checkBlanks(){
+  let correct=0;
+  blanks1.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(filled1[b.id]===b.ans){el.classList.add('filled');correct++;}
+    else{el.classList.add('wrong-fill');}
+  });
+  const fb=document.getElementById('fb1');
+  maxPoints+=5; totalPoints+=correct;
+  if(correct===5){
+    fb.textContent='🎉 All 5 blanks correct! Great work!';
+    fb.className='fb on ok';
+    document.getElementById('next1').style.display='block';
+  } else {
+    fb.textContent=`✅ ${correct}/5 correct. Wrong ones are in red — try again!`;
+    fb.className='fb on no';
+  }
+}
+
+// ══ ACTIVITY 3 & 6: QUIZ ENGINE ══════════════════════════
+const quizData={
+  2:[
+    {q:'Where do your left fingers rest at the start of typing?',opts:['Q W E R','A S D F','Z X C V','1 2 3 4'],ans:1,exp:'✅ Home Row! Left hand: A S D F — Right hand: J K L ;'},
+    {q:'Which key do you use to type a CAPITAL letter?',opts:['Caps Lock only','Tab','Shift','Enter'],ans:2,exp:'✅ Hold Shift and press a letter to make it capital!'},
+    {q:'Which row starts with Q W E R T Y?',opts:['Home Row','Bottom Row','Number Row','Top Row'],ans:3,exp:'✅ The Top Row (QWERTY)!'},
+    {q:'What finger presses the Space Bar?',opts:['Index finger','Pinky','Middle finger','Thumb'],ans:3,exp:'✅ Use your thumb to press the Space Bar!'},
+  ],
+  6:[
+    {q:'Which shortcut makes text Bold in Word?',opts:['Ctrl + U','Ctrl + I','Ctrl + B','Ctrl + S'],ans:2,exp:'✅ Ctrl + B = Bold!'},
+    {q:'What is the white area in Word where you type?',opts:['The Ribbon','The Document Area','The Tab','The Toolbar'],ans:1,exp:'✅ The Document Area — the blinking line shows where text appears!'},
+    {q:'What should you do BEFORE printing?',opts:['Bold every word','Use Print Preview','Close the file','Delete the text'],ans:1,exp:'✅ Always check Print Preview first — it shows how the page will look!'},
+    {q:'Which shortcut saves your document?',opts:['Ctrl + P','Ctrl + Z','Ctrl + B','Ctrl + S'],ans:3,exp:'✅ Ctrl + S saves your file!'},
+  ]
+};
+let qState={2:{idx:0,score:0,done:false},6:{idx:0,score:0,done:false}};
+
+function renderQ(sec,idx){
+  const Q=quizData[sec][idx];
+  document.getElementById('qc'+sec).textContent=`Question ${idx+1} of ${quizData[sec].length}`;
+  document.getElementById('qt'+sec).textContent=Q.q;
+  const c=document.getElementById('qo'+sec); c.innerHTML='';
+  Q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=o;
+    b.onclick=()=>answerQ(sec,i,b);
+    c.appendChild(b);
+  });
+  document.getElementById('fb'+sec).className='fb';
+  document.getElementById('nq'+sec).style.display='none';
+  document.getElementById('fin'+sec).style.display='none';
+}
+
+function answerQ(sec,idx,btn){
+  if(qState[sec].done) return;
+  qState[sec].done=true;
+  const Q=quizData[sec][qState[sec].idx];
+  document.querySelectorAll('#qo'+sec+' .opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('fb'+sec);
+  maxPoints++;
+  if(idx===Q.ans){btn.classList.add('ok');fb.textContent=Q.exp;fb.className='fb on ok';totalPoints++;qState[sec].score++;}
+  else{btn.classList.add('no');document.querySelectorAll('#qo'+sec+' .opt')[Q.ans].classList.add('ok');fb.textContent='❌ Not quite. '+Q.exp;fb.className='fb on no';}
+  const isLast=qState[sec].idx>=quizData[sec].length-1;
+  if(isLast) document.getElementById('fin'+sec).style.display='block';
+  else document.getElementById('nq'+sec).style.display='block';
+}
+
+function advQ(sec){
+  qState[sec].idx++; qState[sec].done=false;
+  renderQ(sec,qState[sec].idx);
+}
+
+// ══ ACTIVITY 4: MATCH WORD PARTS ═════════════════════════
+const matchPairs=[
+  {name:'Quick Access Toolbar',desc:'Save, Undo, Redo buttons at the very top'},
+  {name:'The Ribbon',          desc:'Wide strip of tool buttons below the tabs'},
+  {name:'Document Area',       desc:'White space where you type your text'},
+  {name:'Tabs',                desc:'Words like Home, Insert, Layout at the top'},
+  {name:'Groups',              desc:'Sections inside the Ribbon, e.g. Font group'},
+];
+let mPicked=null, mDone=0;
+
+function buildMatch(){
+  const names=document.getElementById('matchNames');
+  const descs=document.getElementById('matchDescs');
+  names.innerHTML=''; descs.innerHTML='';
+  const shuffledDescs=[...matchPairs].sort(()=>Math.random()-.5);
+  matchPairs.forEach(p=>{
+    const el=document.createElement('div'); el.className='mitem'; el.textContent=p.name;
+    el.dataset.idx=matchPairs.indexOf(p); el.dataset.type='name';
+    el.style.marginBottom='8px';
+    el.onclick=()=>handleMatch(el);
+    names.appendChild(el);
+  });
+  shuffledDescs.forEach(p=>{
+    const el=document.createElement('div'); el.className='mitem'; el.textContent=p.desc;
+    el.dataset.idx=matchPairs.indexOf(p); el.dataset.type='desc';
+    el.style.marginBottom='8px';
+    el.onclick=()=>handleMatch(el);
+    descs.appendChild(el);
+  });
+}
+
+function handleMatch(el){
+  if(el.classList.contains('matched')) return;
+  if(!mPicked){
+    if(el.classList.contains('picked')){el.classList.remove('picked');mPicked=null;return;}
+    mPicked=el; el.classList.add('picked');
+  } else {
+    if(el===mPicked){el.classList.remove('picked');mPicked=null;return;}
+    if(el.dataset.type===mPicked.dataset.type){
+      const fb=document.getElementById('fb3');
+      fb.textContent='Pick one name AND one description!'; fb.className='fb on no';
+      setTimeout(()=>{el.classList.add('bad');mPicked.classList.add('bad');},0);
+      setTimeout(()=>{el.classList.remove('bad','picked');mPicked.classList.remove('bad','picked');mPicked=null;},700);
+      return;
+    }
+    const fb=document.getElementById('fb3');
+    if(el.dataset.idx===mPicked.dataset.idx){
+      el.classList.replace('picked','matched'); mPicked.classList.replace('picked','matched');
+      mDone++; fb.textContent='✅ Great match!'; fb.className='fb on ok'; mPicked=null;
+      if(mDone===matchPairs.length){
+        fb.textContent='🎉 All matched! You know every part of the Word window!';
+        document.getElementById('next3').disabled=false;
+        maxPoints+=5; totalPoints+=5;
+      }
+    } else {
+      fb.textContent='❌ Not quite — try again!'; fb.className='fb on no';
+      setTimeout(()=>{el.classList.add('bad');mPicked.classList.add('bad');},0);
+      setTimeout(()=>{el.classList.remove('bad','picked');mPicked.classList.remove('bad','picked');mPicked=null;},700);
+    }
+  }
+}
+
+// ══ ACTIVITY 5: FORMAT IDENTIFIER ════════════════════════
+const fmtItems=[
+  {text:'Hello',style:'font-weight:900;',ans:'Bold'},
+  {text:'World',style:'font-style:italic;',ans:'Italic'},
+  {text:'Important',style:'text-decoration:underline;',ans:'Underline'},
+  {text:'Title',style:'font-size:22px;font-weight:900;',ans:'Large Font Size'},
+  {text:'Colour',style:'color:#e84545;font-weight:700;',ans:'Font Colour'},
+];
+const fmtOptions=['Bold','Italic','Underline','Large Font Size','Font Colour','Highlight'];
+
+function buildFmt(){
+  const area=document.getElementById('fmtSamples');
+  area.innerHTML='';
+  fmtItems.forEach((item,i)=>{
+    const row=document.createElement('div'); row.className='fmt-sample';
+    const txt=document.createElement('div'); txt.className='fmt-text';
+    txt.innerHTML=`<span style="${item.style}">${item.text}</span>`;
+    const sel=document.createElement('select'); sel.className='fmt-select'; sel.id='fs'+i;
+    const def=document.createElement('option'); def.value=''; def.textContent='Choose...'; sel.appendChild(def);
+    fmtOptions.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op);});
+    const chk=document.createElement('div'); chk.className='fmt-check'; chk.id='fc'+i;
+    row.appendChild(txt); row.appendChild(sel); row.appendChild(chk); area.appendChild(row);
+  });
+}
+
+function checkFmt(){
+  let correct=0;
+  fmtItems.forEach((item,i)=>{
+    const val=document.getElementById('fs'+i).value;
+    const chk=document.getElementById('fc'+i);
+    if(val===item.ans){chk.textContent='✅';chk.className='fmt-check ok';correct++;}
+    else{chk.textContent='❌';chk.className='fmt-check no';}
+  });
+  const fb=document.getElementById('fb4');
+  maxPoints+=5; totalPoints+=correct;
+  if(correct===5){fb.textContent='🎉 All 5 correct! You can identify every formatting style!';fb.className='fb on ok';document.getElementById('next4').style.display='block';}
+  else{fb.textContent=`✅ ${correct}/5 correct. Check the ❌ ones!`;fb.className='fb on no';}
+}
+
+// ══ ACTIVITY 6: FILL BLANKS 2 — Shortcuts & Print ════════
+const blanks2=[
+  {id:'c1',ans:'Ctrl + B'},
+  {id:'c2',ans:'Ctrl + S'},
+  {id:'c3',ans:'Ctrl + P'},
+  {id:'c4',ans:'Print Preview'},
+  {id:'c5',ans:'Backspace'},
+];
+const words2=['Ctrl + B','Ctrl + S','Ctrl + P','Print Preview','Backspace','Ctrl + Z','Enter','Bold'];
+let selWord2=null, filled2={};
+
+function buildBlanks2(){
+  const area=document.getElementById('blanksArea2');
+  area.innerHTML=
+    `To make text bold, press <span class="blank" id="c1" onclick="fillBlank2('c1')">_____</span>. `+
+    `To save your document, press <span class="blank" id="c2" onclick="fillBlank2('c2')">_____</span>. `+
+    `To open the Print window, press <span class="blank" id="c3" onclick="fillBlank2('c3')">_____</span>. `+
+    `Before printing, always check <span class="blank" id="c4" onclick="fillBlank2('c4')">_____</span> first. `+
+    `To delete the last letter you typed, press <span class="blank" id="c5" onclick="fillBlank2('c5')">_____</span>.`;
+
+  const wb=document.getElementById('wordBank2');
+  wb.innerHTML='';
+  words2.sort(()=>Math.random()-.5).forEach(w=>{
+    const c=document.createElement('div'); c.className='wchip'; c.textContent=w; c.dataset.w=w; c.id='wc2_'+w.replace(/[^a-z0-9]/gi,'_');
+    c.onclick=()=>selW2(c);
+    wb.appendChild(c);
+  });
+}
+
+function selW2(c){
+  document.querySelectorAll('#wordBank2 .wchip').forEach(x=>x.style.outline='');
+  if(selWord2===c){selWord2=null;return;}
+  selWord2=c; c.style.outline='3px solid var(--p)';
+}
+
+function fillBlank2(id){
+  if(!selWord2) return;
+  const prev=filled2[id];
+  if(prev){
+    const prevEl=document.querySelector(`#wordBank2 [data-w="${prev}"]`);
+    if(prevEl) prevEl.classList.remove('used');
+  }
+  filled2[id]=selWord2.dataset.w;
+  const el=document.getElementById(id);
+  el.textContent=selWord2.dataset.w; el.className='blank';
+  selWord2.classList.add('used'); selWord2.style.outline=''; selWord2=null;
+}
+
+function checkBlanks2(){
+  let correct=0;
+  blanks2.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(filled2[b.id]===b.ans){el.classList.add('filled');correct++;}
+    else{el.classList.add('wrong-fill');}
+  });
+  const fb=document.getElementById('fb5');
+  maxPoints+=5; totalPoints+=correct;
+  if(correct===5){fb.textContent='🎉 All 5 correct! You know your shortcuts!';fb.className='fb on ok';document.getElementById('next5').style.display='block';}
+  else{fb.textContent=`✅ ${correct}/5 correct. Red blanks need fixing!`;fb.className='fb on no';}
+}
+
+// ══ SCORE ═════════════════════════════════════════════════
+function showScore(){
+  document.getElementById('finalScore').textContent=totalPoints;
+  document.getElementById('totalScore').textContent=maxPoints;
+  const pct=totalPoints/maxPoints;
+  let stars='⭐',msg='Keep practising — you can do it! 💪';
+  if(pct>=.85){stars='⭐⭐⭐';msg='Outstanding! You are a keyboard & Word star! 🏆';}
+  else if(pct>=.6){stars='⭐⭐';msg='Great job! Try again to get all 3 stars!';}
+  document.getElementById('scoreStars').textContent=stars;
+  document.getElementById('scoreMsg').textContent=msg;
+}
+
+// ══ RESTART ═══════════════════════════════════════════════
+function restart(){
+  totalPoints=0; maxPoints=0;
+  qState={2:{idx:0,score:0,done:false},6:{idx:0,score:0,done:false}};
+  dragSel=null; dragState={}; mPicked=null; mDone=0;
+  selWord1=null; filled1={}; selWord2=null; filled2={};
+  buildDrag(); buildBlanks(); buildMatch(); buildFmt(); buildBlanks2();
+  document.querySelectorAll('.dot').forEach((d,i)=>{d.className='dot'+(i===0?' on':'');});
+  document.getElementById('pbar').style.width='0%';
+  document.querySelector('.sec.on').classList.remove('on');
+  document.getElementById('s0').classList.add('on');
+  cur=0;
+  // reset next buttons
+  ['next0','next1','next3','next4','next5'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.style.display='none';}
+  });
+  document.getElementById('next3').disabled=true;
+  document.getElementById('check0').style.display='block';
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ INIT ══════════════════════════════════════════════════
+buildDots();
+buildDrag();
+buildBlanks();
+buildMatch();
+buildFmt();
+buildBlanks2();
+</script>
+</body>
+</html>
